@@ -155,6 +155,14 @@ def _add_helloworld(tree: Path) -> Path:
     # package/new would trip the buildroot's duplicate-package check.
     util.remove_path(helloworld / "openlist2")
     util.remove_path(helloworld / "luci-app-openlist2")
+
+    # The helloworld snapshot carries a trimmed luci-app-homeproxy whose UI
+    # only offers the "bypass mainland China" and "global" routing modes
+    # (no GFWList / proxy-mainland / custom). Because package/new wins over
+    # the feeds (prune_feed_conflicts), that fork would shadow the official
+    # immortalwrt/luci feed app; drop it so the full upstream version is
+    # what gets built into the image.
+    util.remove_path(helloworld / "luci-app-homeproxy")
     return helloworld
 
 
