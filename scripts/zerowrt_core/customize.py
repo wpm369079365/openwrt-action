@@ -35,7 +35,7 @@ MTWIFI = Path("package/mtk/applications/mtwifi-cfg-ucode/files/lib/wifi/mtwifi.u
 MTWIFI_SHELL = Path("package/mtk/applications/mtwifi-cfg/files/mtwifi.sh")
 
 IPAD_RE = re.compile(r'ipad=\$\{ipaddr:-"[^"]*"\}')
-HOSTNAME_RE = re.compile(r"hostname='(?:LEDE|OpenWrt|ImmortalWrt|ZeroWrt)'")
+HOSTNAME_RE = re.compile(r"hostname='(?:LEDE|OpenWrt|ImmortalWrt|ZeroWrt|Mr\.W)'")
 VERSION_VAR_RE = re.compile(
     r"^(?P<var>VERSION_DIST|VERSION_MANUFACTURER):=\$\(if \$\((?P=var)\),\$\((?P=var)\),[^)\n]+\)",
     re.M,

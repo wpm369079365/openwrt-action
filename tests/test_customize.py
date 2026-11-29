@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from zerowrt_core import customize, state, util
-from zerowrt_core.settings import BuildSettings
+from zerowrt_core.settings import DEFAULT_DIST_NAME, BuildSettings
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -116,11 +116,14 @@ class CustomizeTest(unittest.TestCase):
         version = state.version_for(self.build_date)
         self.assertIn(f"VERSION_NUMBER:={version}", (self.tree / "include/version.mk").read_text())
         self.assertIn(
-            "VERSION_DIST:=$(if $(VERSION_DIST),$(VERSION_DIST),ZeroWrt)",
+            f"VERSION_DIST:=$(if $(VERSION_DIST),$(VERSION_DIST),{DEFAULT_DIST_NAME})",
             (self.tree / "include/version.mk").read_text(),
         )
         self.assertIn("10.0.0.1", (self.tree / "package/base-files/files/bin/config_generate").read_text())
-        self.assertIn("hostname='ZeroWrt'", (self.tree / "package/base-files/files/bin/config_generate").read_text())
+        self.assertIn(
+            f"hostname='{DEFAULT_DIST_NAME}'",
+            (self.tree / "package/base-files/files/bin/config_generate").read_text(),
+        )
         self.assertIn("root:$5$fake$hash:", (self.tree / "package/base-files/files/etc/shadow").read_text())
         self.assertIn("/bin/bash", (self.tree / "package/base-files/files/etc/passwd").read_text())
         self.assertIn("/opt/usr/sbin", (self.tree / "package/base-files/files/etc/profile").read_text())

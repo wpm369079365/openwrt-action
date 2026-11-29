@@ -265,9 +265,11 @@ def _validate_layout(new_dir: Path, helloworld: Path, *, with_ota: bool = True) 
     # Upstream renamed luci-app-argon-config to luci-app-aurora-config and the
     # latter only drives its own Aurora theme, so the Argon-based image no
     # longer expects a theme config app here.
+    # Upstream also dropped v2ray-geodata (replaced by geo2txt); neither this
+    # image's homeproxy (depends only on sing-box) nor the disabled v2ray
+    # options in its .config need it, so do not require its Makefile here.
     checks = {
         "package/new/helloworld/luci-theme-argon/Makefile": helloworld / "luci-theme-argon" / "Makefile",
-        "package/new/helloworld/v2ray-geodata/Makefile": helloworld / "v2ray-geodata" / "Makefile",
         "package/new/openlist/openlist2/Makefile": new_dir / "openlist" / "openlist2" / "Makefile",
         "package/new/openlist/luci-app-openlist2/Makefile": (
             new_dir / "openlist" / "luci-app-openlist2" / "Makefile"
