@@ -20,7 +20,7 @@ DEFAULT_IP = "10.0.0.1"
 DEFAULT_WIFI_NAME = "ZeroWrt"
 DEFAULT_WIFI_PASSWORD = "1234567890"
 DEFAULT_ROOT_PASSWORD = "password"
-DEFAULT_DIST_NAME = "ZeroWrt"
+DEFAULT_DIST_NAME = "Mr.W"
 
 DEVICE_RE = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 DIST_RE = re.compile(r"[A-Za-z0-9_.-]{1,32}")

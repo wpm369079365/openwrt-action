@@ -64,7 +64,7 @@ env:
   BUILD_ROOT: /builder
   ZEROWRT_SOURCE_DIR: /builder/source
   ZEROWRT_DEVICE: ${{ inputs.device }}
-  ZEROWRT_DIST: ZeroWrt
+  ZEROWRT_DIST: Mr.W
   TZ: Asia/Shanghai
 
 jobs:
